@@ -83,9 +83,9 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:ma
 <div id="side"><div class="row" role="group" aria-label="지도에 표시할 것"><button class="chip" id="lotOn" aria-pressed="true">주차장</button><button class="chip" id="camOn" aria-pressed="true">단속</button><button class="chip" id="wcOn" aria-pressed="false">화장실</button><span id="unit">10분 기준</span></div><ul id="lots" aria-label="가까운 주차장"></ul></div>
 </main>
 <section id="evp" hidden aria-label="부산 행사">
-<div id="etop"><input id="eq" type="search" autocomplete="off" placeholder="행사 이름, 장소" aria-label="행사 검색">
-<div class="eseg" role="group" aria-label="기간"><button data-p="0">오늘</button><button data-p="7">7일</button><button data-p="30" aria-pressed="true">30일</button><button data-p="999">전체</button></div>
-<div id="ecats" role="group" aria-label="종류"></div></div>
+<div id="etop"><div class="erow"><input id="eq" type="search" autocomplete="off" placeholder="행사 이름, 장소" aria-label="행사 검색">
+<label id="ecal" title="날짜로 보기"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg><input id="edate" type="date" aria-label="날짜 고르기"></label></div>
+<div id="eday" hidden><span id="edayt"></span><button id="eclr" type="button">전체 보기</button></div></div>
 <p id="emsg" role="status"></p><div id="elist"></div>
 <footer id="esrc"></footer></section>
 <style>
@@ -93,21 +93,23 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:ma
 @media(min-width:900px){#evp{flex:1;overflow:auto}}
 #etop{display:flex;flex-direction:column;gap:10px;position:sticky;top:0;z-index:5;background:var(--bg);padding:2px 0 12px}
 #eq{height:44px;border:0;border-radius:12px;padding:0 12px 0 38px;font-size:17px;appearance:none;-webkit-appearance:none;background:var(--fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 17 17'%3E%3Ccircle cx='7' cy='7' r='5.5' fill='none' stroke='%238e8e93' stroke-width='2'/%3E%3Cpath d='M11 11l4.5 4.5' stroke='%238e8e93' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 13px center}#eq::placeholder{color:var(--sub)}
-.eseg{display:flex;gap:2px;background:var(--fill);border-radius:10px;padding:2px}.eseg button{flex:1;min-height:36px;border:0;background:none;border-radius:8px;font-size:15px;font-weight:500}.eseg button[aria-pressed=true]{background:var(--seg);font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
-#ecats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}#ecats::-webkit-scrollbar{display:none}
-#ecats button{flex:none;min-height:36px;border:0;border-radius:999px;padding:0 14px 0 12px;font-size:15px;font-weight:600;background:var(--fill);color:var(--sub);display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
-#ecats button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--k)}#ecats button[data-c=""]::before{display:none}#ecats button span{font-weight:500;font-variant-numeric:tabular-nums;opacity:.8}
-#ecats button[aria-pressed=true]{color:var(--ink);background:color-mix(in srgb,var(--k,var(--ink)) 16%,var(--cell))}#ecats button[data-c=""][aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.erow{display:flex;gap:8px}.erow #eq{flex:1;min-width:0}
+#ecal{position:relative;flex:none;width:44px;height:44px;border-radius:12px;background:var(--fill);color:var(--acc);display:grid;place-items:center;cursor:pointer}
+#ecal.on{background:var(--acc);color:#fff}
+#edate{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;margin:0}#edate::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;opacity:0}
+#ecal:has(:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
+#eday{display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--acc) 12%,var(--cell));border-radius:12px;padding:4px 4px 4px 14px;font-size:15px;font-weight:600}#eday[hidden]{display:none}
+#eclr{margin-left:auto;min-height:36px;border:0;border-radius:9px;background:none;color:var(--acc);font-size:15px;font-weight:600;padding:0 12px}
 #emsg{color:var(--sub);font-size:15px;padding:4px 4px 0}#emsg:empty{display:none}
 #elist h2{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:18px 4px 8px}#elist h2 span{font-size:15px;font-weight:500;color:var(--sub);margin-left:6px}
 #elist ul{list-style:none;margin:0;padding:0;background:var(--cell);border-radius:16px;overflow:hidden}
-#elist a{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:12px 16px;color:inherit;text-decoration:none;min-height:60px}#elist a:active{background:var(--fill)}
-#elist li+li a{background:linear-gradient(var(--line),var(--line)) no-repeat 38px 0/100% .5px}
-#elist i{width:10px;height:10px;border-radius:50%;background:var(--k);margin-top:7px}
+#elist a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:12px 16px;color:inherit;text-decoration:none;min-height:60px}#elist a:active{background:var(--fill)}
+#elist li+li a{background:linear-gradient(var(--line),var(--line)) no-repeat 16px 0/100% .5px}
+#elist .tag{display:inline-block;vertical-align:2px;margin-left:6px;font-size:12px;font-weight:700;line-height:1;padding:4px 7px;border-radius:6px;color:var(--kt);background:color-mix(in srgb,var(--kt) 14%,var(--cell));white-space:nowrap}
 #elist strong{display:block;font-size:17px;font-weight:600;line-height:1.3}#elist small{display:block;font-size:15px;color:var(--sub);line-height:1.4;margin-top:2px}#elist small.s{font-size:13px}
 #elist em{font-style:normal;font-size:13px;font-weight:700;border-radius:999px;padding:3px 9px;margin-top:2px;white-space:nowrap;font-variant-numeric:tabular-nums;background:var(--fill);color:var(--sub)}#elist em.now{background:color-mix(in srgb,var(--on) 14%,var(--cell));color:var(--on)}
 #esrc{font-size:13px;color:var(--sub);line-height:1.6;padding:18px 4px 0}#esrc a{color:var(--acc);text-decoration:none}
-.k-축제{--k:light-dark(#f57c00,#ff9f0a)}.k-공연{--k:light-dark(#8e3cd6,#bf5af2)}.k-전시{--k:light-dark(#1f9d55,#30d158)}.k-박람회{--k:light-dark(#1d6fe0,#0a84ff)}.k-스포츠{--k:light-dark(#e0245e,#ff375f)}.k-행사{--k:light-dark(#6c6c70,#98989d)}
+.k-축제{--kt:light-dark(#b45309,#ffb340)}.k-공연{--kt:light-dark(#7e22ce,#d48cf7)}.k-전시{--kt:light-dark(#15803d,#5be08a)}.k-박람회{--kt:light-dark(#1d4ed8,#64a8ff)}.k-스포츠{--kt:light-dark(#be123c,#ff6b8a)}.k-행사{--kt:light-dark(#52525b,#b0b0b5)}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
@@ -221,7 +223,7 @@ const h=window.claude?.hot;h?.snapshot?.(()=>({now:live?null:now}));h?.ready?.(s
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const CATS=['축제','공연','전시','박람회','스포츠','행사'];let E=null,per=30,cat='',loading=false;
+let E=null,loading=false;
 const kst=()=>new Date(Date.now()+9*36e5).toISOString().slice(0,10);
 const add=(d,n)=>{const x=new Date(d+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
 const md=d=>+d.slice(5,7)+'.'+ +d.slice(8,10),span=(a,b)=>a==b?md(a):md(a)+' – '+md(b);
@@ -233,18 +235,25 @@ $('tabP').onclick=()=>show(false);$('tabE').onclick=()=>show(true);
 $('tabs').onkeydown=e=>{if(/Arrow(Left|Right)/.test(e.key)){const t=$('tabP').getAttribute('aria-selected')=='true';show(t);(t?$('tabE'):$('tabP')).focus()}};
 function load(){if(E||loading)return;loading=true;$('emsg').textContent='행사를 불러오는 중이에요';
 fetch('events.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{E=d;draw()}).catch(()=>{$('emsg').textContent='행사 목록을 불러오지 못했어요. 새로고침해 주세요.'}).finally(()=>loading=false)}
-function pick(){const t=kst(),end=per>=999?'9999':add(t,per),q=$('eq').value.replace(/\s/g,'').toLowerCase();
-return E.ev.filter(e=>e[3]>=t&&e[2]<=end&&(!q||(e[1]+e[4]).replace(/\s/g,'').toLowerCase().includes(q)))}
-function draw(){if(!E)return;const t=kst(),a=pick(),n={};a.forEach(e=>n[e[0]]=(n[e[0]]||0)+1);
-$('ecats').innerHTML=`<button data-c="" aria-pressed="${!cat}">전체 <span>${a.length}</span></button>`+CATS.filter(c=>n[c]||c==cat).map(c=>`<button data-c="${c}" class="k-${c}" aria-pressed="${cat==c}">${c} <span>${n[c]||0}</span></button>`).join('');
-const b=a.filter(e=>!cat||e[0]==cat),now=b.filter(e=>e[2]<=t).sort((x,y)=>x[3].localeCompare(y[3])||x[1].localeCompare(y[1],'ko')),soon=b.filter(e=>e[2]>t).sort((x,y)=>x[2].localeCompare(y[2]));
-const row=e=>{const d=e[2]<=t?(e[3]==t?'오늘까지':'~'+md(e[3])):'D-'+diff(t,e[2]);return `<li><a class="k-${e[0]}" href="${esc(e[6][0])}" target="_blank" rel="noopener"><i aria-hidden="true"></i><span><strong>${esc(e[1])}</strong><small>${span(e[2],e[3])}${e[4]?' · '+esc(e[4]):''}</small><small class="s">${e[0]}${e[5].filter(x=>!(e[4]||'').startsWith(x)).map(x=>' · '+esc(x)).join('')}</small></span><em class="${e[2]<=t?'now':''}">${d}</em></a></li>`};
+let day='';const WK='일월화수목금토';
+const dlabel=d=>{const x=new Date(d+'T00:00:00Z');return +d.slice(5,7)+'월 '+ +d.slice(8,10)+'일 ('+WK[x.getUTCDay()]+')'};
+function pick(){const t=kst(),q=$('eq').value.replace(/\s/g,'').toLowerCase();
+return E.ev.filter(e=>(day?e[2]<=day&&e[3]>=day:e[3]>=t)&&(!q||(e[1]+e[4]).replace(/\s/g,'').toLowerCase().includes(q)))}
+function draw(){if(!E)return;const t=kst(),b=pick();
+$('ecal').classList.toggle('on',!!day);$('eday').hidden=!day;if(day)$('edayt').textContent=dlabel(day)+'에 하는 행사 '+b.length+'개';
+const ref=day||t;
+const row=e=>{let d;if(day)d=e[2]==e[3]?'하루':e[3]==day?'이날까지':e[2]==day?'이날 시작':'~'+md(e[3]);else d=e[2]<=t?(e[3]==t?'오늘까지':'~'+md(e[3])):'D-'+diff(t,e[2]);
+return `<li><a class="k-${e[0]}" href="${esc(e[6][0])}" target="_blank" rel="noopener"><span><strong>${esc(e[1])}<span class="tag">${e[0]}</span></strong><small>${span(e[2],e[3])}${e[4]?' · '+esc(e[4]):''}</small></span><em class="${!day&&e[2]<=t?'now':''}">${d}</em></a></li>`};
 const grp=(h,l)=>l.length?`<h2>${h}<span>${l.length}</span></h2><ul>${l.map(row).join('')}</ul>`:'';
-let html=grp('진행 중',now);const m={};soon.forEach(e=>(m[e[2].slice(0,7)]??=[]).push(e));for(const k in m)html+=grp((k.slice(0,4)!=t.slice(0,4)?k.slice(0,4)+'년 ':'')+ +k.slice(5)+'월 시작',m[k]);
-$('elist').innerHTML=html;$('emsg').textContent=b.length?'':'조건에 맞는 행사가 없어요. 기간을 넓히거나 검색어를 바꿔 보세요.';
+let html='';
+if(day)html=`<ul>${b.sort((x,y)=>x[3].localeCompare(y[3])||x[1].localeCompare(y[1],'ko')).map(row).join('')}</ul>`;
+else{const now=b.filter(e=>e[2]<=t).sort((x,y)=>x[3].localeCompare(y[3])||x[1].localeCompare(y[1],'ko')),soon=b.filter(e=>e[2]>t).sort((x,y)=>x[2].localeCompare(y[2]));
+html=grp('진행 중',now);const m={};soon.forEach(e=>(m[e[2].slice(0,7)]??=[]).push(e));for(const k in m)html+=grp((k.slice(0,4)!=t.slice(0,4)?k.slice(0,4)+'년 ':'')+ +k.slice(5)+'월 시작',m[k])}
+$('elist').innerHTML=html;$('emsg').textContent=b.length?'':day?'이날 하는 행사를 찾지 못했어요. 다른 날짜를 골라 보세요.':'찾는 행사가 없어요. 검색어를 바꿔 보세요.';
 $('esrc').innerHTML=`${esc(E.updated)}에 새로 모았어요. 행사를 누르면 출처 누리집으로 가요.<br>출처: `+E.src.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>${s.ok?'':' (이번엔 못 받음)'}`).join(' · ')}
-$('ecats').onclick=e=>{const x=e.target.closest('button');if(x){cat=x.dataset.c;draw()}};
-document.querySelector('.eseg').onclick=e=>{const x=e.target.closest('button');if(!x)return;per=+x.dataset.p;document.querySelectorAll('.eseg button').forEach(y=>y.setAttribute('aria-pressed',y==x));draw()};
+$('edate').onchange=()=>{day=$('edate').value||'';draw();window.scrollTo&&$('evp').scrollIntoView({block:'start'})};
+$('edate').onclick=()=>{try{$('edate').showPicker()}catch{}};
+$('eclr').onclick=()=>{day='';$('edate').value='';draw()};
 $('eq').oninput=draw;
 let t0=null;try{t0=localStorage.getItem('bp-tab')}catch{}if(location.hash=='#events'||t0=='e')show(true);
 }
