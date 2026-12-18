@@ -30,19 +30,25 @@ body.ev #find{display:none}
 #hits{position:absolute;top:52px;left:0;right:0;z-index:1200;background:var(--cell);color:var(--ink);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;margin:0;padding:4px 0;list-style:none}
 #hits button{width:100%;text-align:left;border:0;background:none;padding:10px 16px;display:block;font-size:17px}#hits button:active{background:var(--fill)}#hits li+li{border-top:.5px solid var(--line);margin-left:16px}#hits li+li button{padding-left:0}#hits small{color:var(--sub);font-size:15px;margin-left:8px}#hits p{padding:12px 16px;font-size:15px;color:var(--sub)}
 main{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:max(24px,env(safe-area-inset-bottom))}
-#now{margin:0 16px;padding:14px 16px 10px;background:var(--cell);border-radius:16px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-#st{flex:none;font-size:15px;font-weight:700;border-radius:999px;padding:5px 12px;background:var(--off);color:#fff}.on #st{background:var(--on)}.gr #st{background:var(--gr);color:#2b1d00}
-#sd{font-size:15px;color:var(--sub);font-variant-numeric:tabular-nums}.when{margin-left:auto;display:flex;align-items:center;gap:10px}
-#clock{font-size:22px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.when>span+span{display:flex;gap:2px;background:var(--fill);border-radius:10px;padding:2px}
-.when .chip{min-height:36px;border:0;background:none;border-radius:8px;padding:0 14px;font-size:15px;font-weight:500}.when .chip[aria-pressed=true]{background:var(--seg);font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
-#slide{position:relative;height:44px;margin-top:6px}#bar{position:absolute;left:0;right:0;top:18px;height:8px;border-radius:4px;overflow:hidden;background:var(--off)}#bar i{position:absolute;top:0;bottom:0}
-#t{position:absolute;inset:0;width:100%;height:44px;margin:0;background:none;appearance:none;-webkit-appearance:none;cursor:pointer}
-#t::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:0;box-shadow:0 3px 8px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.08)}#t::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:0;box-shadow:0 3px 8px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.08)}
-#live{border:0;background:none;color:var(--acc);font-size:15px;font-weight:600;padding:0 2px;min-height:36px}
-#mapbox{position:relative;height:min(60vh,560px);min-height:380px}#map{position:absolute;inset:0;background:var(--land);font:inherit;z-index:0}
+#now{position:absolute;top:10px;right:10px;z-index:2;width:min(300px,calc(100% - 74px));padding:10px 12px 8px;border-radius:16px;background:var(--glass);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);display:flex;flex-direction:column;gap:6px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#st{flex:none;font-size:13px;font-weight:700;border-radius:999px;padding:4px 10px;background:var(--off);color:#fff}.on #st{background:var(--on)}.gr #st{background:var(--gr);color:#2b1d00}
+#sd{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums;flex:1 1 0;min-width:0}
+#clock{font-size:20px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-right:auto}
+.seg{display:flex;gap:2px;background:var(--fill);border-radius:9px;padding:2px}
+.seg .chip{min-height:32px;border:0;background:none;border-radius:7px;padding:0 10px;font-size:13px;font-weight:500}.seg .chip[aria-pressed=true]{background:var(--seg);font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
+#slide{position:relative;height:32px}#bar{position:absolute;left:0;right:0;top:12px;height:8px;border-radius:4px;overflow:hidden;background:var(--off)}#bar i{position:absolute;top:0;bottom:0}
+#t{position:absolute;inset:0;width:100%;height:32px;margin:0;background:none;appearance:none;-webkit-appearance:none;cursor:pointer}
+#t::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:0;box-shadow:0 3px 8px rgba(0,0,0,.2),0 0 0 .5px rgba(0,0,0,.1)}#t::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:0;box-shadow:0 3px 8px rgba(0,0,0,.2),0 0 0 .5px rgba(0,0,0,.1)}
+#live{border:0;background:var(--fill);color:var(--acc);font-size:13px;font-weight:600;padding:0 10px;min-height:32px;border-radius:999px}
+.lay .chip{flex:1;min-height:34px;border:0;border-radius:999px;padding:0 8px;font-size:13px;font-weight:600;background:var(--fill);color:var(--sub);display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.lay .chip::before{content:"";width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;opacity:.6;flex:none}
+.lay .chip[aria-pressed=true]{color:var(--ink);background:color-mix(in srgb,var(--k) 18%,var(--cell))}.lay .chip[aria-pressed=true]::before{background:var(--k);box-shadow:none;opacity:1}
+#lotOn{--k:var(--lot)}#camOn{--k:var(--on)}#wcOn{--k:var(--wc)}#lots{display:none!important}
+#unit{font-size:11px;color:var(--sub);text-align:right;margin-top:-2px}
+#mapbox{position:relative;height:calc(100svh - 168px);min-height:460px}#map{position:absolute;inset:0;background:var(--land);font:inherit;z-index:0}
 @media(max-width:899px){#mapbox{margin:0 16px;border-radius:16px;overflow:hidden;isolation:isolate}}
-@media(min-width:900px){body{height:100vh;display:flex;flex-direction:column}main{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) 392px;grid-template-rows:auto minmax(0,1fr);gap:12px;padding:0 16px 16px}#mapbox{grid-row:1/3;height:auto;border-radius:16px;overflow:hidden;isolation:isolate}#now{margin:0}#side{overflow:auto;margin:0}}
+@media(min-width:900px){body{height:100vh;display:flex;flex-direction:column}main{flex:1;min-height:0;padding:0 16px 16px}#mapbox{height:100%;min-height:0;border-radius:16px;overflow:hidden;isolation:isolate}#now{width:320px}}
 .lab{white-space:nowrap;font-size:13px;font-weight:600;color:var(--ink);text-shadow:0 0 3px var(--land),0 0 3px var(--land),0 0 4px var(--land)}.lab span{position:absolute;transform:translate(-50%,-50%)}.lab.g{font-size:15px;font-weight:700}.lab.s{color:light-dark(#0a5a66,#8fd0da)}
 .pin b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2.5px solid #fff;background:var(--off);color:#fff;font-size:14px;font-weight:700;line-height:1;box-shadow:0 2px 6px rgba(0,0,0,.28)}
 .pin.wc b{background:var(--wc);font-size:11px;letter-spacing:-.03em}.pin.on b{background:var(--on)}.pin.gr b{background:var(--gr);color:#2b1d00}.pin.lot b{border-radius:9px;background:#1d58c4}.pin.lot.pv b{background:#1c1c1e}#map .pin.fee b{position:absolute;transform:translate(-50%,-50%);width:auto;height:26px;min-width:26px;padding:0 8px;border-width:2px;border-radius:13px;font-size:13px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}#map .pin.fee.mini b{width:13px;height:13px;min-width:0;padding:0;border-radius:50%}
@@ -64,23 +70,15 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:ma
 <form id="find" role="search"><input id="q" type="search" autocomplete="off" placeholder="주차장, 역, 장소" aria-label="검색"><ul id="hits" hidden></ul></form></header>
 <main id="app">
 <div id="mapbox"><div id="map" role="region" aria-label="부산 지도"></div><p id="load" role="status">지도를 불러오는 중이에요</p>
-<p id="near" hidden aria-live="polite"></p><button id="gps" hidden aria-pressed="false">내 위치</button></div>
-<section id="now"><div class="row"><strong id="st" aria-live="polite"></strong><span id="sd"></span><span class="when"><span id="clock"></span><span role="group" aria-label="요일"><button class="chip" id="wd">평일</button><button class="chip" id="we">휴일</button></span></span></div>
+<section id="now" aria-label="단속 시간과 표시">
+<div class="row"><strong id="st" aria-live="polite"></strong><span id="sd"></span></div>
+<div class="row when"><span id="clock"></span><button class="chip" id="live">지금</button><span role="group" aria-label="요일" class="seg"><button class="chip" id="wd">평일</button><button class="chip" id="we">휴일</button></span></div>
 <div id="slide"><div id="bar" aria-hidden="true"></div><input id="t" type="range" min="0" max="1439" step="10" aria-label="시간 바꿔 보기"></div>
-<button class="chip" id="live">지금 시각으로</button></section>
-<style>
-#side{margin:0 16px;background:var(--cell);border-radius:16px;padding:12px 0 4px}#side>.row{padding:0 16px 10px;gap:8px;border-bottom:.5px solid var(--line)}
-#unit{font-size:13px;color:var(--sub);margin-left:auto}
-#side .chip{min-height:36px;border:0;border-radius:999px;padding:0 14px 0 12px;font-size:15px;font-weight:600;background:var(--fill);color:var(--sub);display:inline-flex;align-items:center;gap:7px}
-#side .chip::before{content:"";width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;opacity:.6}
-#side .chip[aria-pressed=true]{color:var(--ink);background:color-mix(in srgb,var(--k) 16%,var(--cell))}#side .chip[aria-pressed=true]::before{background:var(--k);box-shadow:none;opacity:1}
-#lotOn{--k:var(--lot)}#camOn{--k:var(--on)}#wcOn{--k:var(--wc)}
-#lots{list-style:none;margin:0;padding:0}
-#lots button{width:100%;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center;text-align:left;border:0;background:none;padding:10px 16px;min-height:60px}#lots button:active{background:var(--fill)}
-#lots li+li button{background:linear-gradient(var(--line),var(--line)) no-repeat 58px 0/100% .5px}#lots li+li button:active{background-color:var(--fill)}
-#lots .pin b{box-shadow:none;border:0;width:30px;height:30px}#lots strong{font-weight:600;font-size:17px;display:block;line-height:1.3}#lots small{font-size:15px;color:var(--sub)}#lots .far{font-weight:600;color:var(--acc)}
-</style>
-<div id="side"><div class="row" role="group" aria-label="지도에 표시할 것"><button class="chip" id="lotOn" aria-pressed="true">주차장</button><button class="chip" id="camOn" aria-pressed="true">단속</button><button class="chip" id="wcOn" aria-pressed="false">화장실</button><span id="unit">10분 기준</span></div><ul id="lots" aria-label="가까운 주차장"></ul></div>
+<div class="row lay" role="group" aria-label="지도에 표시할 것"><button class="chip" id="lotOn" aria-pressed="true">주차장</button><button class="chip" id="camOn" aria-pressed="true">단속</button><button class="chip" id="wcOn" aria-pressed="false">화장실</button></div>
+<p id="unit">요금은 10분 기준</p>
+</section>
+<p id="near" hidden aria-live="polite"></p><button id="gps" hidden aria-pressed="false">내 위치</button></div>
+<ul id="lots" hidden></ul>
 </main>
 <section id="evp" hidden aria-label="부산 행사">
 <div id="etop"><div class="erow"><input id="eq" type="search" autocomplete="off" placeholder="행사 이름, 장소" aria-label="행사 검색">
@@ -142,7 +140,7 @@ const short=l=>{const t=fee(l),d=(t.match(/하루.*$/)||[''])[0];let m=t.match(/
 const tag=l=>(short(l).match(/^[\d,]+원/)||['P'])[0];
 let dots,pins,camPins=[],minor={},labs,mlab;
 const lotHtml=l=>`<strong>${esc(l[1])}</strong>${me?'내 위치에서 '+far(l)+'<br>':''}${esc(fee(l))}<br>${now.d=='wd'?'평일':'휴일'} ${esc(hours(l))} · ${l[6]?l[6]+'면':'면수 미공개'}${l[12]?'<br>요금은 '+esc(l[12]):''}${l[11]&&!summer()?'<br>7~8월은 '+esc(l[7]):''}`;
-const camHtml=c=>`<strong>${esc(c[1])}</strong>단속카메라 · ${c[5]?(c[5]=='00:00~23:59'?'24시간':esc(c[5])):RULE[c[0]]?hm(RULE[c[0]][0])+'~'+hm(RULE[c[0]][1]):'시간은 '+esc(c[0])+'청 확인'}${c[4]?'<br>위치 추정':''}`;
+const camHtml=c=>`<strong>${esc(c[1])}</strong>단속카메라 · ${c[5]?(c[5]=='00:00~23:59'?'24시간':esc(c[5])):RULE[c[0]]?hm(RULE[c[0]][0])+'~'+hm(RULE[c[0]][1]):'시간은 '+esc(c[0])+'청 확인'}${c[4]?'<br>위치는 주소로 추정 (원이 점선)':''}<br><a href="https://map.kakao.com/link/roadview/${c[2]},${c[3]}" target="_blank" rel="noopener">로드뷰로 카메라 확인</a>`;
 const color=v=>{const p=document.createElement('i');p.style.color=`var(--${v})`;document.body.append(p);const c=getComputedStyle(p).color;p.remove();return c};
 let C={};const colors=()=>{for(const k of['on','gr','off','lot','wc','sea','road','case','big','edge'])C[k]=color(k)};
 const pinL=(l,mini)=>L.marker([l[2],l[3]],{title:l[1],alt:l[1]+' '+short(l),zIndexOffset:mini?200:500,icon:L.divIcon({className:`pin lot fee ${l[5]?'pv':''} ${mini?'mini':''}`,iconSize:[0,0],popupAnchor:[0,-12],html:`<b>${mini?'':tag(l)}</b>`})}).bindPopup(()=>lotHtml(l),{maxWidth:250});
@@ -153,13 +151,14 @@ const pinW=w=>L.marker([w[1],w[2]],{title:w[0],alt:w[0],icon:L.divIcon({classNam
 const pinC=c=>{const m=L.marker([c[2],c[3]],{title:c[1],alt:'단속카메라 '+c[1],icon:L.divIcon({className:'pin '+camState(c),iconSize:[30,30],popupAnchor:[0,-13],html:`<b>${CAM}</b>`})}).bindPopup(()=>camHtml(c),{maxWidth:250});m._c=c;return m};
 const NEAR=14.5,RING=200;let shown={},ringR=null,rings=null;
 function marks(){if(!D)return;const z=map.getZoom(),b=map.getBounds().pad(.15);
-dots.clearLayers();if(rings){rings.clearLayers();if(camOn&&z>=13){const rb=b.pad(.1);D.cam.forEach(c=>{if(rb.contains([c[2],c[3]])){const k=C[camState(c)];L.circle([c[2],c[3]],{radius:RING,renderer:ringR,interactive:false,color:k,weight:1,opacity:.45,fillColor:k,fillOpacity:.1}).addTo(rings)}})}}const want={},full=lotOn&&z>=12?place(b):new Set();for(const i of full)want['l'+i]=()=>pinL(D.lot[i]);
+dots.clearLayers();drawRings();const want={},full=lotOn&&z>=12?place(b):new Set();for(const i of full)want['l'+i]=()=>pinL(D.lot[i]);
 const dot=(a,o,col,r)=>L.circleMarker([a,o],{renderer:dotR,radius:r,stroke:true,color:'#fff',weight:1,fillColor:col,fillOpacity:1,interactive:false}).addTo(dots);
 if(z<NEAR){const r=z<12?3.500:5;if(wcOn)D.wc.forEach(w=>dot(w[1],w[2],C.wc,r-.5));if(camOn)D.cam.forEach(c=>dot(c[2],c[3],C[camState(c)],r-.5));if(lotOn)D.lot.forEach((l,i)=>{if(!full.has(i))L.circleMarker([l[2],l[3]],{renderer:dotR,radius:r,color:'#fff',weight:1,fillColor:l[5]?'#111':'#1d58c4',fillOpacity:1,interactive:false}).addTo(dots)})}
 else{if(lotOn)D.lot.forEach((l,i)=>{if(!full.has(i)&&b.contains([l[2],l[3]]))want['lm'+i]=()=>pinL(l,true)});if(wcOn)D.wc.forEach((w,i)=>{if(b.contains([w[1],w[2]]))want['w'+i]=()=>pinW(w)});if(camOn)D.cam.forEach((c,i)=>{if(b.contains([c[2],c[3]]))want['c'+i]=()=>pinC(c)})}
 for(const k in shown)if(!want[k]&&!shown[k].isPopupOpen()){shown[k].remove();delete shown[k]}
 for(const k in want)if(!shown[k])shown[k]=want[k]().addTo(map)}
-function cams(){if(!D||!map)return;if(map.getZoom()<NEAR)return marks();for(const k in shown)if(k[0]=='c'){const e=shown[k].getElement(),s=camState(shown[k]._c);e&&(e.classList.remove('on','gr','off'),e.classList.add(s))}}
+function drawRings(){if(!rings||!D)return;rings.clearLayers();if(!camOn||map.getZoom()<13)return;const rb=map.getBounds().pad(.25);D.cam.forEach(c=>{if(rb.contains([c[2],c[3]])){const s=camState(c),k=C[s];L.circle([c[2],c[3]],{radius:RING,renderer:ringR,interactive:false,color:k,weight:c[4]?1.5:1,dashArray:c[4]?'5 5':null,opacity:s=='off'?.35:.5,fillColor:k,fillOpacity:s=='off'?.06:.1}).addTo(rings)}})}
+function cams(){if(!D||!map)return;drawRings();if(map.getZoom()<NEAR)return marks();for(const k in shown)if(k[0]=='c'){const e=shown[k].getElement(),s=camState(shown[k]._c);e&&(e.classList.remove('on','gr','off'),e.classList.add(s))}}
 let me=null,meL=null;const far=l=>{if(!me)return'';const m=L.latLng(me.lat,me.lng).distanceTo([l[2],l[3]]);return m<1000?Math.max(10,Math.round(m/10)*10)+'m':(m/1000).toFixed(m<10000?1:0)+'km'};
 function list(){if(!D)return;$('lots').hidden=$('unit').hidden=!lotOn;if(!lotOn)return;const c=me?L.latLng(me.lat,me.lng):map.getCenter(),a=D.lot.map((l,i)=>[i,l,c.distanceTo([l[2],l[3]])]).sort((x,y)=>x[2]-y[2]);
 $('lots').innerHTML=a.slice(0,20).map(([i,l])=>`<li><button data-l="${i}"><span class="pin lot ${l[5]?'pv':''}"><b>P</b></span><span><strong>${esc(l[1])}</strong><small>${esc(short(l))}${me?' · <b class="far">'+far(l)+'</b>':''}</small></span></button></li>`).join('')}
