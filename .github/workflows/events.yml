@@ -1,0 +1,33 @@
+name: 행사 목록 새로 모으기
+on:
+  schedule:
+    - cron: '47 20 * * *'   # 매일 한국시간 05:47
+  workflow_dispatch:         # Actions 화면의 "Run workflow" 버튼으로 바로 실행
+permissions:
+  contents: write
+concurrency: events
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: 행사 모으기
+        run: python3 collect.py new.json
+      - name: 결과 점검 후 바꾸기
+        run: |
+          python3 - <<'PY'
+          import json,shutil,sys
+          d=json.load(open('new.json'))
+          ok=sum(s['ok'] and s['n']>0 for s in d['src'])
+          print(len(d['ev']),'건, 성공한 출처',ok,'곳')
+          if len(d['ev'])<30 or ok<3: sys.exit('자료가 너무 적어 이번에는 바꾸지 않아요')
+          shutil.move('new.json','events.json')
+          PY
+      - name: 저장
+        run: |
+          git config user.name "events-bot"
+          git config user.email "events-bot@users.noreply.github.com"
+          git add events.json
+          git diff --cached --quiet || git commit -m "행사 목록 갱신 $(TZ=Asia/Seoul date +%F)"
+          git push
