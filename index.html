@@ -11,6 +11,7 @@
 --sea:light-dark(#b9e0e4,#0b2f38);--land:light-dark(#f4f3ee,#1a2123);--road:light-dark(#ffffff,#4b585b);--case:light-dark(#c4c0b2,#101516);--big:light-dark(#ffe1a3,#75683f);--edge:light-dark(#8b9a97,#62716e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html,body{overflow-x:hidden;overscroll-behavior-x:none}@supports(overflow:clip){html,body{overflow-x:clip}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
 h1,h2,p{margin:0}button,input,select{font:inherit;color:inherit;letter-spacing:inherit}button{cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -90,15 +91,16 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:ma
 <div id="eday" hidden><span id="edayt"></span><button id="eclr" type="button">전체 보기</button></div></div>
 <p id="emsg" role="status"></p><div id="elist"></div>
 <footer id="esrc"></footer></section>
+<dialog id="esh" aria-labelledby="esht"><div class="grab" aria-hidden="true"></div><button id="eshx" type="button" aria-label="닫기"><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><div id="eshb"></div></dialog>
 <style>
-#evp{padding:0 16px max(24px,env(safe-area-inset-bottom));max-width:820px;width:100%;margin:0 auto}
+#evp{overflow-x:clip;touch-action:pan-y pinch-zoom;padding:0 16px max(24px,env(safe-area-inset-bottom));max-width:820px;width:100%;margin:0 auto}
 @media(min-width:900px){#evp{flex:1;overflow:auto}}
 #etop{display:flex;flex-direction:column;gap:10px;position:sticky;top:0;z-index:5;background:var(--bg);padding:2px 0 12px}
 #eq{height:44px;border:0;border-radius:12px;padding:0 12px 0 38px;font-size:17px;appearance:none;-webkit-appearance:none;background:var(--fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 17 17'%3E%3Ccircle cx='7' cy='7' r='5.5' fill='none' stroke='%238e8e93' stroke-width='2'/%3E%3Cpath d='M11 11l4.5 4.5' stroke='%238e8e93' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 13px center}#eq::placeholder{color:var(--sub)}
 .erow{display:flex;gap:8px}.erow #eq{flex:1;min-width:0}
-#ecal{position:relative;flex:none;width:44px;height:44px;border-radius:12px;background:var(--fill);color:var(--acc);display:grid;place-items:center;cursor:pointer}
+#ecal{position:relative;overflow:hidden;flex:none;width:44px;height:44px;border-radius:12px;background:var(--fill);color:var(--acc);display:grid;place-items:center;cursor:pointer}
 #ecal.on{background:var(--acc);color:#fff}
-#edate{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;margin:0}#edate::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;opacity:0}
+#edate{position:absolute;inset:0;width:100%;height:100%;min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;opacity:0;cursor:pointer;border:0;padding:0;margin:0}#edate::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;opacity:0}
 #ecal:has(:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
 #eday{display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--acc) 12%,var(--cell));border-radius:12px;padding:4px 4px 4px 14px;font-size:15px;font-weight:600}#eday[hidden]{display:none}
 #eclr{margin-left:auto;min-height:36px;border:0;border-radius:9px;background:none;color:var(--acc);font-size:15px;font-weight:600;padding:0 12px}
@@ -110,6 +112,19 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:ma
 #elist .tag{display:inline-block;vertical-align:2px;margin-left:6px;font-size:12px;font-weight:700;line-height:1;padding:4px 7px;border-radius:6px;color:var(--kt);background:color-mix(in srgb,var(--kt) 14%,var(--cell));white-space:nowrap}
 #elist strong{display:block;font-size:17px;font-weight:600;line-height:1.3}#elist small{display:block;font-size:15px;color:var(--sub);line-height:1.4;margin-top:2px}#elist small.s{font-size:13px}
 #elist em{font-style:normal;font-size:13px;font-weight:700;border-radius:999px;padding:3px 9px;margin-top:2px;white-space:nowrap;font-variant-numeric:tabular-nums;background:var(--fill);color:var(--sub)}#elist em.now{background:color-mix(in srgb,var(--on) 14%,var(--cell));color:var(--on)}
+#esh{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:560px;max-height:85svh;border:0;padding:10px 20px max(20px,env(safe-area-inset-bottom));border-radius:20px 20px 0 0;background:var(--cell);color:var(--ink);box-shadow:0 -6px 30px rgba(0,0,0,.18);overflow:auto;overscroll-behavior:contain}
+#esh::backdrop{background:rgba(0,0,0,.35)}
+@media(min-width:900px){#esh{inset:0;margin:auto;border-radius:20px;height:fit-content}}
+@media(prefers-reduced-motion:no-preference){#esh[open]{animation:shup .22s ease-out}@keyframes shup{from{transform:translateY(24px);opacity:.6}}}
+#esh .grab{width:36px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
+#eshx{position:absolute;top:12px;right:14px;width:30px;height:30px;min-height:30px;border:0;border-radius:50%;background:var(--fill);color:var(--sub);display:grid;place-items:center;padding:0}
+#eshb .tg{display:flex;gap:8px;align-items:center;margin:4px 40px 8px 0}#eshb .tg em{font-style:normal;font-size:13px;font-weight:700;color:var(--sub)}#eshb .tg em.now{color:var(--on)}
+#eshb .tag{font-size:13px;font-weight:700;padding:5px 9px;border-radius:7px;color:var(--kt);background:color-mix(in srgb,var(--kt) 14%,var(--cell))}
+#esht{font-size:22px;line-height:1.3;font-weight:700;letter-spacing:-.02em;margin:0 0 6px}
+#eshb .ds{font-size:16px;line-height:1.55;color:var(--sub);margin:0 0 14px}
+#eshb dl{margin:0 0 16px;background:var(--bg);border-radius:14px;padding:4px 14px}#eshb dl div{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:10px 0;font-size:15px}#eshb dl div+div{border-top:.5px solid var(--line)}#eshb dt{color:var(--sub)}#eshb dd{margin:0;font-weight:500}
+#eshb .go{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;border-radius:14px;background:var(--acc);color:light-dark(#fff,#00262b);text-decoration:none;font-size:17px;font-weight:600}#eshb .go+.go{margin-top:8px;background:var(--fill);color:var(--ink)}
+#eshb .go svg{margin-left:auto;flex:none}
 #esrc{font-size:13px;color:var(--sub);line-height:1.6;padding:18px 4px 0}#esrc a{color:var(--acc);text-decoration:none}
 .k-축제{--kt:light-dark(#b45309,#ffb340)}.k-공연{--kt:light-dark(#7e22ce,#d48cf7)}.k-전시{--kt:light-dark(#15803d,#5be08a)}.k-박람회{--kt:light-dark(#1d4ed8,#64a8ff)}.k-스포츠{--kt:light-dark(#be123c,#ff6b8a)}.k-행사{--kt:light-dark(#52525b,#b0b0b5)}
 </style>
@@ -247,7 +262,7 @@ function draw(){if(!E)return;const t=kst(),b=pick();
 $('ecal').classList.toggle('on',!!day);$('eday').hidden=!day;if(day)$('edayt').textContent=dlabel(day)+'에 하는 행사 '+b.length+'개';
 const ref=day||t;
 const row=e=>{let d;if(day)d=e[2]==e[3]?'하루':e[3]==day?'이날까지':e[2]==day?'이날 시작':'~'+md(e[3]);else d=e[2]<=t?(e[3]==t?'오늘까지':'~'+md(e[3])):'D-'+diff(t,e[2]);
-return `<li><a class="k-${e[0]}" href="${esc(e[6][0])}" target="_blank" rel="noopener"><span><strong>${esc(e[1])}<span class="tag">${e[0]}</span></strong><small>${span(e[2],e[3])}${e[4]?' · '+esc(e[4]):''}</small></span><em class="${!day&&e[2]<=t?'now':''}">${d}</em></a></li>`};
+return `<li><a class="k-${e[0]}" href="${esc(e[6][0])}" data-i="${E.ev.indexOf(e)}"><span><strong>${esc(e[1])}<span class="tag">${e[0]}</span></strong><small>${span(e[2],e[3])}${e[4]?' · '+esc(e[4]):''}</small></span><em class="${!day&&e[2]<=t?'now':''}">${d}</em></a></li>`};
 const grp=(h,l)=>l.length?`<h2>${h}<span>${l.length}</span></h2><ul>${l.map(row).join('')}</ul>`:'';
 let html='';
 if(day)html=`<ul>${b.sort((x,y)=>x[3].localeCompare(y[3])||x[1].localeCompare(y[1],'ko')).map(row).join('')}</ul>`;
@@ -255,6 +270,19 @@ else{const now=b.filter(e=>e[2]<=t).sort((x,y)=>x[3].localeCompare(y[3])||x[1].l
 html=grp('진행 중',now);const m={};soon.forEach(e=>(m[e[2].slice(0,7)]??=[]).push(e));for(const k in m)html+=grp((k.slice(0,4)!=t.slice(0,4)?k.slice(0,4)+'년 ':'')+ +k.slice(5)+'월 시작',m[k])}
 $('elist').innerHTML=html;$('emsg').textContent=b.length?'':day?'이날 하는 행사를 찾지 못했어요. 다른 날짜를 골라 보세요.':'찾는 행사가 없어요. 검색어를 바꿔 보세요.';
 $('esrc').innerHTML=`${esc(E.updated)}에 새로 모았어요. 행사를 누르면 출처 누리집으로 가요.<br>출처: `+E.src.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>${s.ok?'':' (이번엔 못 받음)'}`).join(' · ')}
+const WK2='일월화수목금토',dfull=d=>{const x=new Date(d+'T00:00:00Z');return +d.slice(5,7)+'월 '+ +d.slice(8,10)+'일('+WK2[x.getUTCDay()]+')'};
+const ARR='<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const PART={'축제':'축제예요','공연':'공연이에요','전시':'전시예요','박람회':'박람회예요','스포츠':'스포츠 경기·대회예요','행사':'행사예요'};
+function sheet(e){const t=kst(),n=diff(e[2],e[3])+1,on=e[2]<=t,st=on?(e[3]==t?'오늘까지':diff(t,e[3])+'일 남음'):(e[2]==add(t,1)?'내일 시작':'D-'+diff(t,e[2]));
+const when=e[2]==e[3]?dfull(e[2])+' 하루':dfull(e[2])+' – '+dfull(e[3])+' · '+n+'일간';
+const ds=(e[4]?esc(e[4])+'에서 ':'부산에서 ')+(e[2]==e[3]?dfull(e[2])+'에 하루 열리는 ':n+'일 동안 열리는 ')+PART[e[0]]+'.'+(on?' 지금 진행 중이고 '+(e[3]==t?'오늘이 마지막 날이에요.':dfull(e[3])+'까지 해요.'):' '+(diff(t,e[2])==1?'내일':diff(t,e[2])+'일 뒤에')+' 시작해요.')+' 시간·요금·예매는 홈페이지에서 확인하세요.';
+$('eshb').innerHTML=`<div class="tg k-${e[0]}"><span class="tag">${e[0]}</span><em class="${on?'now':''}">${st}</em></div><h2 id="esht">${esc(e[1])}</h2><p class="ds">${ds}</p>
+<dl><div><dt>기간</dt><dd>${when}</dd></div>${e[4]?`<div><dt>장소</dt><dd>${esc(e[4])}</dd></div>`:''}<div><dt>출처</dt><dd>${e[5].map(esc).join(' · ')}</dd></div></dl>
+${e[6].map((u,k)=>`<a class="go" href="${esc(u)}" target="_blank" rel="noopener">${esc(e[5][k])} 홈페이지${ARR}</a>`).join('')}`;
+const d=$('esh');document.body.style.overflow='hidden';d.showModal();d.scrollTop=0}
+$('esh').addEventListener('close',()=>{document.body.style.overflow=''});$('eshx').onclick=()=>$('esh').close();
+$('esh').onclick=ev=>{if(ev.target==$('esh')){const r=$('esh').getBoundingClientRect();if(ev.clientY<r.top||ev.clientY>r.bottom||ev.clientX<r.left||ev.clientX>r.right)$('esh').close()}};
+$('elist').onclick=ev=>{const a=ev.target.closest('a[data-i]');if(!a||ev.metaKey||ev.ctrlKey)return;ev.preventDefault();sheet(E.ev[+a.dataset.i])};
 $('edate').onchange=()=>{day=$('edate').value||'';draw();window.scrollTo&&$('evp').scrollIntoView({block:'start'})};
 $('edate').onclick=()=>{try{$('edate').showPicker()}catch{}};
 $('eclr').onclick=()=>{day='';$('edate').value='';draw()};
