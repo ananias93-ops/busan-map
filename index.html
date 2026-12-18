@@ -151,9 +151,9 @@ function place(b){const z=map.getZoom(),used=[],ok=new Set(),a=D.lot.map((l,i)=>
 a.sort((x,y)=>(x[2]=='P')-(y[2]=='P')||x[1][5]-y[1][5]);for(const[i,l,t]of a){const p=map.latLngToLayerPoint([l[2],l[3]]),w=(t.length*8+16)/2;if(used.some(u=>Math.abs(u[0]-p.x)<u[2]+w&&Math.abs(u[1]-p.y)<25))continue;used.push([p.x,p.y,w]);ok.add(i)}return ok}
 const pinW=w=>L.marker([w[1],w[2]],{title:w[0],alt:w[0],icon:L.divIcon({className:'pin wc',iconSize:[30,30],popupAnchor:[0,-13],html:`<b>${w[4]?'스벅':'WC'}</b>`})}).bindPopup(()=>`<strong>${esc(w[0])}</strong>${esc(w[3]||'이용 시간 미확인')}`,{maxWidth:250});
 const pinC=c=>{const m=L.marker([c[2],c[3]],{title:c[1],alt:'단속카메라 '+c[1],icon:L.divIcon({className:'pin '+camState(c),iconSize:[30,30],popupAnchor:[0,-13],html:`<b>${CAM}</b>`})}).bindPopup(()=>camHtml(c),{maxWidth:250});m._c=c;return m};
-const NEAR=14.5;let shown={};
+const NEAR=14.5,RING=200;let shown={},ringR=null,rings=null;
 function marks(){if(!D)return;const z=map.getZoom(),b=map.getBounds().pad(.15);
-dots.clearLayers();const want={},full=lotOn&&z>=12?place(b):new Set();for(const i of full)want['l'+i]=()=>pinL(D.lot[i]);
+dots.clearLayers();if(rings){rings.clearLayers();if(camOn&&z>=13){const rb=b.pad(.1);D.cam.forEach(c=>{if(rb.contains([c[2],c[3]])){const k=C[camState(c)];L.circle([c[2],c[3]],{radius:RING,renderer:ringR,interactive:false,color:k,weight:1,opacity:.45,fillColor:k,fillOpacity:.1}).addTo(rings)}})}}const want={},full=lotOn&&z>=12?place(b):new Set();for(const i of full)want['l'+i]=()=>pinL(D.lot[i]);
 const dot=(a,o,col,r)=>L.circleMarker([a,o],{renderer:dotR,radius:r,stroke:true,color:'#fff',weight:1,fillColor:col,fillOpacity:1,interactive:false}).addTo(dots);
 if(z<NEAR){const r=z<12?3.500:5;if(wcOn)D.wc.forEach(w=>dot(w[1],w[2],C.wc,r-.5));if(camOn)D.cam.forEach(c=>dot(c[2],c[3],C[camState(c)],r-.5));if(lotOn)D.lot.forEach((l,i)=>{if(!full.has(i))L.circleMarker([l[2],l[3]],{renderer:dotR,radius:r,color:'#fff',weight:1,fillColor:l[5]?'#111':'#1d58c4',fillOpacity:1,interactive:false}).addTo(dots)})}
 else{if(lotOn)D.lot.forEach((l,i)=>{if(!full.has(i)&&b.contains([l[2],l[3]]))want['lm'+i]=()=>pinL(l,true)});if(wcOn)D.wc.forEach((w,i)=>{if(b.contains([w[1],w[2]]))want['w'+i]=()=>pinW(w)});if(camOn)D.cam.forEach((c,i)=>{if(b.contains([c[2],c[3]]))want['c'+i]=()=>pinC(c)})}
@@ -195,13 +195,13 @@ paint();
 if(!window.L)fail();else Promise.all(['base.json','data.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([b,d])=>{B=b;D=d;D.cam.forEach(c=>camCnt[c[0]]=(camCnt[c[0]]||0)+1);colors();
 const all=[[35.03,128.83],[35.33,129.24]];map=L.map('map',{zoomControl:false,minZoom:9.500,maxZoom:18,zoomSnap:.5,fadeAnimation:false,maxBounds:[[34.8,128.5],[35.55,129.6]]});
 L.control.zoom({position:'topleft',zoomInTitle:'확대',zoomOutTitle:'축소'}).addTo(map);map.attributionControl.setPrefix('').addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 기여자');
-const pane=(n,z)=>{map.createPane(n).style.zIndex=z;return L.canvas({pane:n,padding:.2})};const wR=pane('w',201);minC=pane('mc',202);minF=pane('mf',203);const mR=pane('mj',204);dotR=pane('dt',450);
+const pane=(n,z)=>{map.createPane(n).style.zIndex=z;return L.canvas({pane:n,padding:.2})};const wR=pane('w',201);minC=pane('mc',202);minF=pane('mf',203);const mR=pane('mj',204);dotR=pane('dt',450);ringR=pane('rg',205);
 const v=read('v');v&&isFinite(v[0])?map.setView([v[0],v[1]],v[2]):map.fitBounds(all);
 for(const g of Object.values(B.gu))g.r=g.p.map(p=>p.map(dec));
 const sea=[...B.sea,...B.riv].map(p=>L.polygon(p.map(dec),{renderer:wR,interactive:false,stroke:false,fillColor:C.sea,fillOpacity:1,smoothFactor:.7}).addTo(map));
 const edge=L.polyline(Object.values(B.gu).flatMap(g=>g.r.map(p=>p[0])),{renderer:wR,interactive:false,color:C.edge,weight:1,dashArray:'5 4'}).addTo(map);
 mg=L.layerGroup().addTo(map);const M=B.maj.map(a=>a.map(dec));for(const c of[true,false])for(const k of[4,3,2,1,0]){const l=L.polyline(M[k],{renderer:mR,interactive:false,smoothFactor:.8,...rstyle(k,c)}).addTo(map);base.push([l,k,c])}
-dots=L.layerGroup().addTo(map);labs=L.layerGroup().addTo(map);
+dots=L.layerGroup().addTo(map);rings=L.layerGroup().addTo(map);labs=L.layerGroup().addTo(map);
 map.on('zoomend',()=>{restyle();for(const k in minor)minor[k].ls?.forEach(x=>map.getZoom()>=14?x[0].addTo(mg):mg.removeLayer(x[0]))});map.on('moveend',moved);
 map.on('click',e=>{if(map.getZoom()<NEAR)map.setView(e.latlng,Math.max(15,map.getZoom()+2))});
 const theme=()=>{colors();sea.forEach(l=>l.setStyle({fillColor:C.sea}));edge.setStyle({color:C.edge});restyle();marks()};matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme);const mo=new MutationObserver(theme);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
